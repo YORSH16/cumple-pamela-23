@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños #23, Pamela ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crema: #fdf6ef;
+      --crema-oscura: #f6e7dc;
+      --rosa: #f2cfd1;
+      --rosa-suave: #f9e4e5;
+      --dorado: #c89d54;
+      --dorado-claro: #e6c687;
+      --vino: #6e2d39;
+      --terracota: #9e4b45;
+      --texto: #4a2a2d;
+      --texto-suave: #7a5255;
+      --sombra: rgba(110, 45, 57, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: var(--crema);
+      color: var(--texto);
+      font-family: 'Quicksand', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Scroll bloqueado mientras el sobre está cerrado */
+    body.scroll-locked {
+      overflow: hidden;
+      height: 100vh;
+      touch-action: none;
+    }
+
+    /* Fondo sutil romántico */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(242, 207, 209, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 88% 25%, rgba(230, 198, 135, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(242, 207, 209, 0.35) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ========================================
+       1. SECCIÓN INICIAL: SOBRE 3D + POLAROIDS
+       ======================================== */
+    .hero-envelope-section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--terracota);
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      color: var(--vino);
+      margin-bottom: 10px;
+    }
+
+    .hero-hint {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      margin-bottom: 36px;
+      transition: opacity 0.5s ease;
+    }
+
+    .hero-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Escenario 3D del sobre */
+    .envelope-stage {
+      perspective: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(360px, 88vw);
+      height: 235px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      margin-top: 20px;
+    }
+
+    .envelope-wrapper:hover:not(.open) {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    /* Parte trasera del sobre */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #e7c2c4, #dfb3b6);
+      border-radius: 10px;
+      box-shadow: 0 22px 45px var(--sombra);
+      z-index: 1;
+    }
+
+    /* Carta interna */
+    .letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 205px;
+      background: linear-gradient(180deg, #fffaf5 0%, #fcf1e6 100%);
+      border: 1px solid rgba(200, 157, 84, 0.45);
+      border-radius: 8px;
+      padding: 20px 18px;
+      z-index: 2;
+      box-shadow: 0 6px 20px rgba(110, 45, 57, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.6s ease;
+    }
+
+    .letter h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--vino);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .letter p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--texto);
+    }
+
+    .letter .firma {
+      margin-top: 10px;
+      font-style: italic;
+      color: var(--terracota);
+      font-weight: 600;
+    }
+
+    /* Frente del sobre (solapas izquierda, derecha, abajo) */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f3d6d8 50%, transparent 50%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #edd0d2 50%, transparent 50%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #f5dde0 0%, #e9c6c9 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      z-index: 4;
+      border-radius: 0 0 10px 10px;
+      pointer-events: none;
+    }
+
+    /* Solapa superior 3D */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #f4d8da 0%, #e5bcc0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      backface-visibility: hidden;
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* Sello de corazón dorado */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5dfb0, var(--dorado) 65%, #9c722d 100%);
+      box-shadow: 0 6px 18px rgba(110, 45, 57, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff8eb;
+      transition: transform 0.45s ease, opacity 0.4s ease;
+    }
+
+    .envelope-wrapper:hover:not(.open) .wax-seal {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    /* Estado abierto */
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.open .letter {
+      transform: translateY(-120px) scale(1.04);
+      z-index: 7;
+    }
+
+    /* Indicador para bajar */
+    .scroll-cue {
+      margin-top: 32px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease 1.3s, transform 0.8s ease 1.3s;
+      color: var(--vino);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .scroll-cue.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-cue span.arrow {
+      font-size: 1.3rem;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ========================================
+       GALERÍA POLAROID (SIN TEXTO NI DESCRIPCIÓN)
+       ======================================== */
+    .polaroids-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 130px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 10px 16px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.9s ease 0.8s, max-height 1.2s ease 0.5s;
+    }
+
+    .polaroids-container.revealed {
+      opacity: 1;
+      max-height: 2400px;
+      overflow: visible;
+    }
+
+    .polaroid {
+      background: #fffdf9;
+      padding: 12px 12px 34px 12px;
+      border-radius: 4px;
+      box-shadow: 0 12px 28px rgba(110, 45, 57, 0.16);
+      width: 215px;
+      opacity: 0;
+      transform: translateY(45px) scale(0.82) rotate(0deg);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroids-container.revealed .polaroid {
+      opacity: 1;
+    }
+
+    .polaroids-container.revealed .polaroid:nth-child(1) { transition-delay: 0.7s; transform: rotate(-4deg); }
+    .polaroids-container.revealed .polaroid:nth-child(2) { transition-delay: 0.85s; transform: rotate(3deg); }
+    .polaroids-container.revealed .polaroid:nth-child(3) { transition-delay: 1s; transform: rotate(-2.5deg); }
+    .polaroids-container.revealed .polaroid:nth-child(4) { transition-delay: 1.15s; transform: rotate(4deg); }
+    .polaroids-container.revealed .polaroid:nth-child(5) { transition-delay: 1.3s; transform: rotate(-3.5deg); }
+    .polaroids-container.revealed .polaroid:nth-child(6) { transition-delay: 1.45s; transform: rotate(2.5deg); }
+    .polaroids-container.revealed .polaroid:nth-child(7) { transition-delay: 1.6s; transform: rotate(-2deg); }
+
+    .polaroid:hover {
+      transform: translateY(-8px) scale(1.06) rotate(0deg) !important;
+      box-shadow: 0 20px 36px rgba(110, 45, 57, 0.24);
+      z-index: 10;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      background-color: var(--crema-oscura);
+    }
+
+    /* ========================================
+       ESTILOS GENERALES DE SECCIONES
+       ======================================== */
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    section.band {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 80px 22px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--vino);
+      margin-bottom: 12px;
+    }
+
+    .divider {
+      width: 72px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+      margin: 0 auto;
+    }
+
+    /* ========================================
+       2. SECCIÓN DE MÚSICA (BAJO LA PIEL - MILO J)
+       ======================================== */
+    .music-card {
+      background: #fffaf5;
+      border: 1px solid rgba(200, 157, 84, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 40px var(--sombra);
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1d1214;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--vino), var(--terracota));
+      color: #fff8f2;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 20px rgba(110, 45, 57, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .yt-link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(110, 45, 57, 0.32);
+    }
+
+    /* ========================================
+       3. DATOS CURIOSOS DEL NÚMERO 23
+       ======================================== */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .fact-card {
+      background: linear-gradient(160deg, #fffaf6 0%, var(--rosa-suave) 100%);
+      border: 1px solid rgba(200, 157, 84, 0.32);
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 26px rgba(110, 45, 57, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .fact-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .fact-icon {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .fact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--vino);
+      margin-bottom: 8px;
+    }
+
+    .fact-card p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--texto);
+    }
+
+    /* ========================================
+       4. 23 RAZONES + #24
+       ======================================== */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .reason-card {
+      background: #fffaf5;
+      border: 1px solid rgba(200, 157, 84, 0.28);
+      border-left: 4px solid var(--dorado);
+      border-radius: 14px;
+      padding: 20px 20px 20px 18px;
+      box-shadow: 0 8px 22px rgba(110, 45, 57, 0.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(110, 45, 57, 0.13);
+    }
+
+    .reason-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rosa), var(--dorado-claro));
+      color: var(--vino);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reason-text {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--texto);
+      padding-top: 4px;
+    }
+
+    /* Tarjeta especial #24 */
+    .reason-card.card-24 {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--vino) 0%, var(--terracota) 100%);
+      border: 2px solid var(--dorado-claro);
+      border-left: 2px solid var(--dorado-claro);
+      color: #fff8f0;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 34px 24px;
+      margin-top: 10px;
+      box-shadow: 0 18px 40px rgba(110, 45, 57, 0.26);
+    }
+
+    .card-24 .reason-num {
+      background: var(--dorado-claro);
+      color: var(--vino);
+      width: 44px;
+      height: 44px;
+      font-size: 1.15rem;
+    }
+
+    .card-24 .reason-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      color: #fff8f0;
+      letter-spacing: 2px;
+      padding-top: 0;
+    }
+
+    /* Animación de carga para los tres puntos de 2026... */
+    .loading-dots span {
+      display: inline-block;
+      opacity: 0;
+      animation: dotPulse 1.5s infinite;
+    }
+
+    .loading-dots span:nth-child(1) { animation-delay: 0s; }
+    .loading-dots span:nth-child(2) { animation-delay: 0.35s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.7s; }
+
+    @keyframes dotPulse {
+      0%, 20% { opacity: 0; }
+      45%, 80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      color: var(--texto-suave);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+
+    @media (max-width: 600px) {
+      .envelope-wrapper.open .letter {
+        transform: translateY(-105px) scale(1);
+      }
+      .polaroids-container {
+        margin-top: 100px;
+      }
+      .polaroid {
+        width: 150px;
+        padding: 8px 8px 24px 8px;
+      }
+    }
+  </style>
+</head>
+<body class="scroll-locked">
+
+  <main class="content-wrapper">
+    <!-- 1. INICIO CON SOBRE 3D + POLAROIDS -->
+    <section class="hero-envelope-section">
+      <p class="hero-subtitle">Un pequeño detalle para ti</p>
+      <h1 class="hero-title">Feliz Cumpleaños #23, Pamela</h1>
+      <p class="hero-hint" id="heroHint">Toca el corazón dorado para abrir tu carta ✨</p>
+
+      <div class="envelope-stage">
+        <div class="envelope-wrapper" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre de cumpleaños">
+          <div class="envelope-back"></div>
+
+          <div class="letter">
+            <h3>Para ti, Pamela 🤍</h3>
+            <p>
+              Hoy celebro tus 23 años, tu luz y cada pequeño instante que haces inolvidable.
+              Gracias por existir tal y como eres y por llenar mis días de calma, risas y magia.
+            </p>
+            <span class="firma">Feliz vuelta al sol, mi vida ✨</span>
+          </div>
+
+          <div class="envelope-front"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">❤</div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue">
+        <span>Desliza hacia abajo</span>
+        <span class="arrow">↓</span>
+      </div>
+
+      <!-- 7 FOTOS ESTILO POLAROID (sin texto ni descripción debajo) -->
+      <div class="polaroids-container" id="polaroidsContainer">
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/2.jpeg" alt="Foto 1" />
+        </div>
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/3.jpeg" alt="Foto 2" />
+        </div>
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/4.jpeg" alt="Foto 3" />
+        </div>
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/6.jpeg" alt="Foto 4" />
+        </div>
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/bocado.jpeg" alt="Foto 5" />
+        </div>
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/comidafuera.jpeg" alt="Foto 6" />
+        </div>
+        <div class="polaroid">
+          <img src="https://raw.githubusercontent.com/YORSH16/cumple-pamela-23/main/imagen.png" alt="Foto 7" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN DE MÚSICA -->
+    <section class="band" id="musica">
+      <div class="section-header">
+        <span class="section-tag">Música</span>
+        <h2 class="section-title">Bajo la Piel — Milo J</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="music-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/search?listType=search&list=Bajo+la+Piel+Milo+J"
+            title="Bajo la Piel - Milo J"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a
+          class="yt-link-btn"
+          href="https://www.youtube.com/results?search_query=Bajo+la+Piel+Milo+J"
+          target="_blank"
+          rel="noopener noreferrer">
+          ▶ Escuchar directamente en YouTube
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. DATOS CURIOSOS DEL NÚMERO 23 -->
+    <section class="band" id="curiosidades">
+      <div class="section-header">
+        <span class="section-tag">Un número especial</span>
+        <h2 class="section-title">Datos curiosos del número 23</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="facts-grid">
+        <article class="fact-card">
+          <span class="fact-icon">🧬</span>
+          <h3>23 pares de cromosomas</h3>
+          <p>Todo ser humano tiene 23 pares de cromosomas. De cada parte nace algo único, igual que tú.</p>
+        </article>
+
+        <article class="fact-card">
+          <span class="fact-icon">🌎</span>
+          <h3>23.5° de inclinación</h3>
+          <p>La Tierra se inclina cerca de 23.5° para regalarnos las estaciones, el sol dorado y los atardeceres más bonitos.</p>
+        </article>
+
+        <article class="fact-card">
+          <span class="fact-icon">✨</span>
+          <h3>Es un número primo</h3>
+          <p>El 23 solo es divisible por 1 y por sí mismo: irrepetible, auténtico y lleno de carácter.</p>
+        </article>
+
+        <article class="fact-card">
+          <span class="fact-icon">🤍</span>
+          <h3>23 segundos</h3>
+          <p>Un abrazo largo de unos 23 segundos ayuda a calmar el corazón y a hacerte sentir en casa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 23 RAZONES + #24 -->
+    <section class="band" id="razones">
+      <div class="section-header">
+        <span class="section-tag">Celebrándote</span>
+        <h2 class="section-title">23 razones por las que eres increíble</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-card"><span class="reason-num">1</span><p class="reason-text">Es increíble como tu pelo dorado se refleja con el sol.</p></div>
+        <div class="reason-card"><span class="reason-num">2</span><p class="reason-text">Como tu sonrisa puede iluminar la vida de cada persona</p></div>
+        <div class="reason-card"><span class="reason-num">3</span><p class="reason-text">Adoro verte dormir 😴</p></div>
+        <div class="reason-card"><span class="reason-num">4</span><p class="reason-text">Adoro verte llena luego de comer todo lo del plato</p></div>
+        <div class="reason-card"><span class="reason-num">5</span><p class="reason-text">Adoro verte pelota</p></div>
+        <div class="reason-card"><span class="reason-num">6</span><p class="reason-text">Es increíble cuando se alistas y te sientes la mujer más linda del mundo</p></div>
+        <div class="reason-card"><span class="reason-num">7</span><p class="reason-text">Es increíble como funciona tu mente</p></div>
+        <div class="reason-card"><span class="reason-num">8</span><p class="reason-text">Es increíble lo dulce que es tu voz</p></div>
+        <div class="reason-card"><span class="reason-num">9</span><p class="reason-text">Adoro tu risa</p></div>
+        <div class="reason-card"><span class="reason-num">10</span><p class="reason-text">Admiro la persona que eres todos los días</p></div>
+        <div class="reason-card"><span class="reason-num">11</span><p class="reason-text">Adoro hacerte de comer</p></div>
+        <div class="reason-card"><span class="reason-num">12</span><p class="reason-text">Es increíble chinearte</p></div>
+        <div class="reason-card"><span class="reason-num">13</span><p class="reason-text">Adoro cada centímetro de tu cuerpo</p></div>
+        <div class="reason-card"><span class="reason-num">14</span><p class="reason-text">Siempre sales increíble en las fotos</p></div>
+        <div class="reason-card"><span class="reason-num">15</span><p class="reason-text">Adoro verte emocionada</p></div>
+        <div class="reason-card"><span class="reason-num">16</span><p class="reason-text">Me impresiona lo fuerte que eres</p></div>
+        <div class="reason-card"><span class="reason-num">17</span><p class="reason-text">Me impresiona lo capaz que eres</p></div>
+        <div class="reason-card"><span class="reason-num">18</span><p class="reason-text">A pesar de todo dejas huellas en las personas</p></div>
+        <div class="reason-card"><span class="reason-num">19</span><p class="reason-text">Siempre deseo tener mi galería con fotos tuyas</p></div>
+        <div class="reason-card"><span class="reason-num">20</span><p class="reason-text">Como darte un abrazo un beso al alma</p></div>
+        <div class="reason-card"><span class="reason-num">21</span><p class="reason-text">Adoro darte regalos porque son besos míos a tu alma</p></div>
+        <div class="reason-card"><span class="reason-num">22</span><p class="reason-text">Adoro verte feliz sin importar el como y donde</p></div>
+        <div class="reason-card"><span class="reason-num">23</span><p class="reason-text">Adoro todo sobre Pamela</p></div>
+
+        <!-- Tarjeta #24 -->
+        <div class="reason-card card-24">
+          <span class="reason-num">24</span>
+          <p class="reason-text">
+            2026<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Con todo mi cariño para tus 23 años, Pamela ✨
+    </footer>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const heroHint = document.getElementById('heroHint');
+    const polaroidsContainer = document.getElementById('polaroidsContainer');
+    const scrollCue = document.getElementById('scrollCue');
+
+    function openEnvelope() {
+      if (envelope.classList.contains('open')) return;
+      envelope.classList.add('open');
+      heroHint.classList.add('hidden');
+      polaroidsContainer.classList.add('revealed');
+      scrollCue.classList.add('visible');
+
+      // Desbloquear el scroll después de abrir el sobre
+      setTimeout(() => {
+        document.body.classList.remove('scroll-locked');
+      }, 900);
+    }
+
+    envelope.addEventListener('click', openEnvelope);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
